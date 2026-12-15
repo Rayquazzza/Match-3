@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5008494247601520777, guid: f6db82b33230e794cb16aa60ab4ab43e, type: 3}
       propertyPath: m_Name
-      value: CandyGridItemPrefab Variant
+      value: CandyGridItemPrefab
       objectReference: {fileID: 0}
     - target: {fileID: 7988916729005560305, guid: f6db82b33230e794cb16aa60ab4ab43e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -62,6 +62,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5008494247601520777, guid: f6db82b33230e794cb16aa60ab4ab43e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8753157839817248957}
+    - targetCorrespondingSourceObject: {fileID: 5008494247601520777, guid: f6db82b33230e794cb16aa60ab4ab43e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3764330392970351618}
+    - targetCorrespondingSourceObject: {fileID: 5008494247601520777, guid: f6db82b33230e794cb16aa60ab4ab43e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8453154009761542014}
   m_SourcePrefab: {fileID: 100100000, guid: f6db82b33230e794cb16aa60ab4ab43e, type: 3}
 --- !u!1 &4204580555411652338 stripped
 GameObject:
@@ -75,7 +81,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4204580555411652338}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: db1108760243e95479a76fbd0fc8ddc7, type: 3}
   m_Name: 
@@ -88,11 +94,37 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4204580555411652338}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f236910bfc233b74991bc75b8784f7d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &3764330392970351618
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4204580555411652338}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a843ebd7dd9b63f41a4557a2d376e811, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &8453154009761542014
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4204580555411652338}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08f68b04b5aae844d86299802e67687c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _spriteRenderer: {fileID: 4256388959226518647}
+  _DisappearFxPrefab: {fileID: 5179640921251994735, guid: ca1f14c871b11844eaf9423629a4e132, type: 3}
 --- !u!212 &4256388959226518647 stripped
 SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 4956684675480576524, guid: f6db82b33230e794cb16aa60ab4ab43e, type: 3}

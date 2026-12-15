@@ -6,4 +6,9 @@ using UnityEngine;
 public class SpecialCandyData : GridItemData
 {
     public SpecialEffect effect;
+
+    public override Piece CreatePiece(Coord coord)
+    {
+        throw new System.NotImplementedException();
+    }
 }
