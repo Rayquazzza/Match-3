@@ -1,19 +1,11 @@
 using UnityEngine;
 
-public class GameManager : MonoBehaviour, IGameManager  
+public sealed class GameManager : MonoBehaviour, IGameManager
 {
-    private ILevelService _levelService;
+    public LevelData SelectedLevel { get; private set; }
 
     private void Awake()
     {
-        Initialization();
-    }
-
-
-    private void Initialization()
-    {
-        _levelService = new LevelService();
-
         if (GameServiceLocator.IsAvailable<IGameManager>())
         {
             Destroy(gameObject);
@@ -21,7 +13,23 @@ public class GameManager : MonoBehaviour, IGameManager
         }
 
         DontDestroyOnLoad(gameObject);
-
         GameServiceLocator.Register<IGameManager>(this, GameServiceLocator.ServiceLifecycle.Persistent);
+    }
+
+    public void SelectLevel(LevelData levelData)
+    {
+        SelectedLevel = levelData;
+    }
+
+    public void SaveLevelProgress(int levelID, int stars)
+    {
+        string key = $"Level_{levelID}_Stars";
+        int currentBest = PlayerPrefs.GetInt(key, 0);
+
+        if (stars > currentBest)
+        {
+            PlayerPrefs.SetInt(key, stars);
+            PlayerPrefs.Save();
+        }
     }
 }

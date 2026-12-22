@@ -15,4 +15,6 @@ MonoBehaviour:
   itemName: Cookie
   prefab: {fileID: 4204580555411652338, guid: 682c59dd1d63e574993db2efae742328, type: 3}
   icon: {fileID: 21300000, guid: 2fe4f2ad76446f94383c88799bdb247c, type: 3}
+  isMovable: 1
+  isMatchable: 1
   scoreValue: 10

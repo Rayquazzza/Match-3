@@ -12,7 +12,7 @@ namespace Core.Audio
     /// Implémentation FMOD de IAudioService.
     /// À placer sur un GameObject dans la toute première scène du jeu.
     /// </summary>
-    public class FMODAudioManager : MonoBehaviour, IAudioService
+    public sealed class FMODAudioManager : MonoBehaviour, IAudioService
     {
         // ───────────── Configuration ─────────────
 

@@ -82,14 +82,14 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 5008494247601520777, guid: f6db82b33230e794cb16aa60ab4ab43e, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8274187341749149414}
+      addedObject: {fileID: 410280775113297942}
   m_SourcePrefab: {fileID: 100100000, guid: f6db82b33230e794cb16aa60ab4ab43e, type: 3}
 --- !u!1 &8550308905373645401 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5008494247601520777, guid: f6db82b33230e794cb16aa60ab4ab43e, type: 3}
   m_PrefabInstance: {fileID: 3686603520301595344}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &8274187341749149414
+--- !u!114 &410280775113297942
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -98,10 +98,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 8550308905373645401}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2f6d322617b7e26409cd17a497d5af30, type: 3}
+  m_Script: {fileID: 11500000, guid: 6b4f7aabc646ab64cb302f906e31a155, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
-  spriteRenderer: {fileID: 8638146175001925852}
+  m_EditorClassIdentifier: Assembly-CSharp::OverlayPieceView
+  _spriteRenderer: {fileID: 8638146175001925852}
+  _breakFxPrefab: {fileID: 5179640921251994735, guid: ca1f14c871b11844eaf9423629a4e132, type: 3}
+  _minAlpha: 0.4
+  _shakeDuration: 0.2
+  _shakeStrength: 0.1
 --- !u!212 &8638146175001925852 stripped
 SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 4956684675480576524, guid: f6db82b33230e794cb16aa60ab4ab43e, type: 3}

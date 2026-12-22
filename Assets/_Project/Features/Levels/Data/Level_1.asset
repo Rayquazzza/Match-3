@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b91b6a68a4cd2944a8776d19d6ec560, type: 3}
   m_Name: Level_1
   m_EditorClassIdentifier: 
-  width: 8
-  height: 8
+  width: 10
+  height: 10
   levelID: 1
   maxMoves: 20
   goals:
@@ -25,6 +25,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a13e0d9dc0e56b2419f1fd116afbe99c, type: 2}
   - {fileID: 11400000, guid: 7b3111478579a274cb6eedbd3ea44850, type: 2}
   - {fileID: 11400000, guid: 4a46962214dd7504f91038402e8bb165, type: 2}
+  - {fileID: 11400000, guid: 073d1de3497575946967b0138778aaa1, type: 2}
   specialItems: []
   grid:
   - isValid: 1
@@ -137,6 +138,114 @@ MonoBehaviour:
     overlayItem: {fileID: 0}
   - isValid: 1
     baseItem: {fileID: 0}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 0}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 0}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 0}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 0}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 0}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 0}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 0}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 0}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 0}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 0}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 0}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 0}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 0}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 0}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 11400000, guid: 7b3111478579a274cb6eedbd3ea44850, type: 2}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 0}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 0}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 0}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 0}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 0}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 0}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 0}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 0}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 0}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 11400000, guid: 7b3111478579a274cb6eedbd3ea44850, type: 2}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 11400000, guid: 0b5f9b99a43ff6e4d9ced48fff4c96b3, type: 2}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 0}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 0}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 0}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 0}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 11400000, guid: 0b5f9b99a43ff6e4d9ced48fff4c96b3, type: 2}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 0}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 0}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 0}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 0}
+    overlayItem: {fileID: 0}
+  - isValid: 1
+    baseItem: {fileID: 11400000, guid: 7b3111478579a274cb6eedbd3ea44850, type: 2}
     overlayItem: {fileID: 0}
   - isValid: 1
     baseItem: {fileID: 0}

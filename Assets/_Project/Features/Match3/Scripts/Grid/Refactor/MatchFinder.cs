@@ -141,11 +141,15 @@ public static class MatchFinder
 
         if (!item1.IsMovable || !item2.IsMovable) return false;
 
+        //if (b.HasOverlay(new Coord(x1, y1)) || b.HasOverlay(new Coord(x2, y2))) return false;
+
         GridItemData candyType1 = item1.GetItemType();
         GridItemData candyType2 = item2.GetItemType();
 
         return TestPos(b, x1, y1, candyType2, x2, y2, allCandies) ||
                TestPos(b, x2, y2, candyType1, x1, y1, allCandies);
+
+
     }
 
     private static bool TestPos(Board b, int x, int y, GridItemData candyType, int skipX, int skipY, Piece[,] allCandies)
@@ -169,5 +173,37 @@ public static class MatchFinder
     public static bool HasAnyMatch(Board board)
     {
         return GetAllMatches(board).Count > 0;
+    }
+
+    public static MatchShape GetMatchShape(List<Piece> match)
+    {
+        if (match == null || match.Count < 4) return MatchShape.None;
+
+        int minX = int.MaxValue, maxX = int.MinValue;
+        int minY = int.MaxValue, maxY = int.MinValue;
+
+        foreach (Piece p in match)
+        {
+            if (p.Coord.X < minX) minX = p.Coord.X;
+            if (p.Coord.X > maxX) maxX = p.Coord.X;
+            if (p.Coord.Y < minY) minY = p.Coord.Y;
+            if (p.Coord.Y > maxY) maxY = p.Coord.Y;
+        }
+
+        int spanX = maxX - minX + 1;
+        int spanY = maxY - minY + 1;
+
+        // 5+ alignés sur une seule ligne ou colonne
+        if (spanX >= 5 && spanY == 1) return MatchShape.FiveInLine;
+        if (spanY >= 5 && spanX == 1) return MatchShape.FiveInLine;
+
+        // L ou T (s'étend à la fois en X et en Y)
+        if (spanX >= 3 && spanY >= 3) return MatchShape.LOrT;
+
+        // 4 alignés
+        if (spanX == 4 && spanY == 1) return MatchShape.FourHorizontal;
+        if (spanY == 4 && spanX == 1) return MatchShape.FourVertical;
+
+        return MatchShape.None;
     }
 }

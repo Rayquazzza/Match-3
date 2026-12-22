@@ -9,13 +9,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5052bac3934f83d4a98ffb2e26c5427d, type: 3}
+  m_Script: {fileID: 11500000, guid: e2f959b0b1c392e4cab5e417f016f201, type: 3}
   m_Name: Swap
-  m_EditorClassIdentifier: 
-  fmodEvent:
+  m_EditorClassIdentifier: Core.Audio::Core.Audio.AudioCue
+  Event:
     Guid:
       Data1: -46447132
       Data2: 1122025847
       Data3: 169534141
       Data4: -1526834583
     Path: event:/Swap
+  Persistent: 0

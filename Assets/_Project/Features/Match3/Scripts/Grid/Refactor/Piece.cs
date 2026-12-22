@@ -3,7 +3,7 @@ using System;
 
 public abstract class Piece
 {
-    private readonly GridItemData _data;
+    protected readonly GridItemData _data;
     public Coord Coord { get;  set; }
 
     protected Piece(GridItemData data, Coord coord)

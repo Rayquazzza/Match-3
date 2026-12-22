@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class ReturnToPoolDelay : MonoBehaviour
+public sealed class ReturnToPoolDelay : MonoBehaviour
 {
     [SerializeField] private float delay = 1.0f;
 
@@ -11,7 +11,6 @@ public class ReturnToPoolDelay : MonoBehaviour
 
     private void Return()
     {
-        Debug.Log($"Returning {gameObject.name} to pool after {delay} seconds.");
         GetComponent<PoolMember>().ReturnToPool();
     }
 

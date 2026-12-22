@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -5,37 +6,29 @@ public sealed class LevelManager : MonoBehaviour
 {
     [SerializeField] private LevelData _data;
     [SerializeField] private BoardPresenter _presenter;
-    [SerializeField] private float spacing;
+    [SerializeField] private float _spacing;
+    [SerializeField] private List<MatchPattern> _patterns;
 
     [Space(5)]
     [Header("Background")]
     [SerializeField] private BoardBackgroundView _background;
 
-    private IScoreService _scoreService;
 
-    private IMoveService _moveService;
-
-    private IMatchService _matchService;
-
-    private GameFlow _flow;
-   
-
-    private void Awake()
-    {
-        RegisterServices();
-    }
-
-    private void RegisterServices()
-    {
-        _scoreService = new ScoreService();
-        _moveService = new MoveService();
-        _matchService = new MatchService(); 
-    }
+    private GameSession _session;
 
     private void Start()
     {
-        GameServiceLocator.Get<IMoveService>().OnOutOfMoves += OnMovesDepleted;
+        LevelData levelToPlay = _data;
+
+        if (GameServiceLocator.IsAvailable<IGameManager>())
+        {
+            LevelData selected = GameServiceLocator.Get<IGameManager>().SelectedLevel;
+            if (selected != null) levelToPlay = selected;
+        }
+
+        _data = levelToPlay;
         Build(_data);
+        _session.OutOfMoves += OnMovesDepleted;
     }
 
     private void Build(LevelData data)
@@ -56,35 +49,32 @@ public sealed class LevelManager : MonoBehaviour
 
         Board board = new Board(data.width, data.height, activeCells );
 
-        BoardEngine engine = new BoardEngine(board,data);
+        BoardEngine engine = new BoardEngine(board,data, _patterns);
 
-        BoardLayout layout = new BoardLayout(data.width, data.height, spacing);
+        BoardLayout layout = new BoardLayout(data.width, data.height, _spacing);
 
         _background.Build(board, layout);
         _presenter.Show(board, data, layout);
 
 
-        _flow = new GameFlow(engine, data);
-        _flow.Begin();
+        _session = new GameSession(engine, data);
+        _session.Begin();
     }
 
     private void OnMovesDepleted()
     {
-        ILevelService levelService = GameServiceLocator.Get<ILevelService>();
-        int finalScore = _scoreService.Score;
-        LevelData currentLevel = levelService.CurrentLevelData;
+        int stars = _data.goals.GetStarsEarned(_session.Score);
 
-        int stars = currentLevel.goals.GetStarsEarned(finalScore);
-
-        levelService.SaveLevelProgress(currentLevel.levelID, stars);
-
+        if (GameServiceLocator.IsAvailable<IGameManager>())
+            GameServiceLocator.Get<IGameManager>().SaveLevelProgress(_data.levelID, stars);
     }
 
     private void OnDestroy()
     {
-        if (_moveService != null)
-            _moveService.OnOutOfMoves -= OnMovesDepleted;
-
-        _flow.Stop();
+        if (_session != null)
+        {
+            _session.OutOfMoves -= OnMovesDepleted;
+            _session.Stop();
+        }
     }
 }

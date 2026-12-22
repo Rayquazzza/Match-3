@@ -89,7 +89,7 @@ MonoBehaviour:
   - {fileID: 5244347930101927823}
   IsStream: 1
   Is3D: 0
-  IsOneShot: 1
+  IsOneShot: 0
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
@@ -109,7 +109,7 @@ MonoBehaviour:
   Path: ../../FMOD/FMOD Projects/Unity Projects/Match-3/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639063158383932062
+  lastModified: 639335734836142268
   FileSizes:
   - Name: Desktop
     Value: 952
@@ -257,7 +257,7 @@ MonoBehaviour:
   - {fileID: 5244347930101927823}
   IsStream: 1
   Is3D: 0
-  IsOneShot: 1
+  IsOneShot: 0
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
@@ -316,7 +316,7 @@ MonoBehaviour:
   StringsBanks:
   - {fileID: -2620747827372305095}
   cacheVersion: 131858
-  cacheTime: 639063158383932062
+  cacheTime: 639335734836142268
   SerializableEventsDict:
   - key: event:/Swap Failed
     index: 0
@@ -370,8 +370,8 @@ MonoBehaviour:
   Path: ../../FMOD/FMOD Projects/Unity Projects/Match-3/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639063158383917006
+  lastModified: 639335734836132306
   FileSizes:
   - Name: Desktop
-    Value: 2722816
+    Value: 2723072
   Exists: 1

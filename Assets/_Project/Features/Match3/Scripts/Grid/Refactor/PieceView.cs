@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public abstract class PieceView<T> : BasePieceView where T : Piece
@@ -10,7 +8,10 @@ public abstract class PieceView<T> : BasePieceView where T : Piece
     public override void BindBase(Piece piece)
     {
         if (piece is T typed)
+        {
+            base.BindBase(piece);
             Bind(typed);
+        }
         else
             Debug.LogError($"[PieceView] Attendu {typeof(T).Name}, reçu {piece.GetType().Name}");
     }

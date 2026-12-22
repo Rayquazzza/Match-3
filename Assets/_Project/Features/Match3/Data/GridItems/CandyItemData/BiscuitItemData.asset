@@ -15,4 +15,6 @@ MonoBehaviour:
   itemName: Biscuit
   prefab: {fileID: 4204580555411652338, guid: 682c59dd1d63e574993db2efae742328, type: 3}
   icon: {fileID: 21300000, guid: f78360f689f11db4ca2c5f4e2db3228a, type: 3}
+  isMovable: 1
+  isMatchable: 1
   scoreValue: 10

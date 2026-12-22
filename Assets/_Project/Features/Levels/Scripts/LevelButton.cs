@@ -21,7 +21,7 @@ public class LevelButton : MonoBehaviour
 
     public void Setup(LevelData levelData, bool isUnlocked)
     {
-
+        IGameManager gameManager = GameServiceLocator.Get<IGameManager>();
         this.levelData = levelData;
         levelID = levelData.levelID;
         levelNumberText.text = levelID.ToString();
@@ -32,7 +32,7 @@ public class LevelButton : MonoBehaviour
         button.onClick.RemoveAllListeners();
         button.interactable = isUnlocked;
         GetComponent<CanvasGroup>().alpha = isUnlocked ? 1f : 0.5f;
-        button.onClick.AddListener(() => LoadData(levelData));
+        button.onClick.AddListener(() => LoadData(levelData, gameManager));
         
     }
 
@@ -46,14 +46,11 @@ public class LevelButton : MonoBehaviour
         }
     }
 
-    private void LoadData(LevelData lvlData)
+    private void LoadData(LevelData lvlData, IGameManager gameManager)
     {
-        if (levelData !=null)
-        {
-            OnLevelSelected.Trigger(lvlData);
-        }
+        if (lvlData == null) return;
 
+        gameManager.SelectLevel(lvlData);
         SingleSceneLoader.LoadScene("GameScene");
-
     }
 }

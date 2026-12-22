@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 public class UILevelSelection : MonoBehaviour
 {
@@ -11,6 +14,23 @@ public class UILevelSelection : MonoBehaviour
     private void OnEnable()
     {
         GenerateMenu();
+    }
+
+    [ContextMenu("Refresh All Levels")]
+    private void RefreshAllLevels()
+    {
+        allLevels.Clear();
+        string[] guids = AssetDatabase.FindAssets("t:LevelData");
+
+        foreach (string guid in guids)
+        {
+            string path = AssetDatabase.GUIDToAssetPath(guid);
+            LevelData level = AssetDatabase.LoadAssetAtPath<LevelData>(path);
+            if (level != null) allLevels.Add(level);
+        }
+
+        allLevels = allLevels.OrderBy(l => l.levelID).ToList();
+        EditorUtility.SetDirty(this);
     }
 
     private void GenerateMenu()

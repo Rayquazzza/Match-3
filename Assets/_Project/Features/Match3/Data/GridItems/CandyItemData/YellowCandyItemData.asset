@@ -15,4 +15,6 @@ MonoBehaviour:
   itemName: YellowCandy
   prefab: {fileID: 4204580555411652338, guid: 682c59dd1d63e574993db2efae742328, type: 3}
   icon: {fileID: 21300000, guid: 861417d8843f6c6439b7ea1b82a06fe7, type: 3}
+  isMovable: 1
+  isMatchable: 1
   scoreValue: 10

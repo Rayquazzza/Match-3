@@ -5,10 +5,10 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "Match3/Items/SpecialCandy")]
 public class SpecialCandyData : GridItemData
 {
-    public SpecialEffect effect;
+    public PieceEffect effect;
 
     public override Piece CreatePiece(Coord coord)
     {
-        throw new System.NotImplementedException();
+        return new SpecialPiece(this, coord);
     }
 }

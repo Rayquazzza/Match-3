@@ -15,4 +15,4 @@ MonoBehaviour:
   shape: 4
   minCount: 5
   priority: 5
-  patternData: {fileID: 11400000, guid: 00d5de1c8ff1404488c87c6c3eb796d6, type: 2}
+  patternData: {fileID: 11400000, guid: 22a79872be6bc1a4e84d8803a0d5a784, type: 2}

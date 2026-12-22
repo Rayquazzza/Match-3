@@ -67,6 +67,19 @@ public sealed class Board
 
     public void SetOverlay(Coord c, Piece piece) { if (IsActive(c)) _overlayCells[c.X, c.Y] = piece; }
 
+    public OverlayPiece GetOverlay(Coord c)
+    {
+        if (!IsActive(c)) return null;
+        return _overlayCells[c.X, c.Y] as OverlayPiece;
+    }
+
+    public bool HasOverlay(Coord c) => GetOverlay(c) != null;
+
+    public void ClearOverlay(Coord c)
+    {
+        if (IsActive(c)) _overlayCells[c.X, c.Y] = null;
+    }
+
 
     public void Swap(Coord a, Coord b)
     {

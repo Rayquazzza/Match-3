@@ -1,15 +1,14 @@
 using Core.Events;
 using DG.Tweening;
+using System;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor;
-using UnityEditor.Search;
 using UnityEngine;
+using System.Linq;
 
 public sealed class BoardPresenter : MonoBehaviour, IEventListener<StepsReady>
 {
     [Header("Durations")]
-    [Header("Durations (calquées sur l'ancienne version)")]
     [SerializeField] private float swapDuration = 0.2f;
     [SerializeField] private float clearDuration = 0.2f;
     [SerializeField] private float fallDuration = 0.5f;   
@@ -18,6 +17,7 @@ public sealed class BoardPresenter : MonoBehaviour, IEventListener<StepsReady>
     [SerializeField] private float shuffleDuration = 0.5f;
 
     private readonly Dictionary<Piece, BasePieceView> _views = new Dictionary<Piece, BasePieceView>();
+    private readonly Dictionary<OverlayPiece, OverlayPieceView> _overlays = new Dictionary<OverlayPiece, OverlayPieceView>();
 
     private BoardLayout _layout;
     private IPoolingService _pool;
@@ -34,6 +34,7 @@ public sealed class BoardPresenter : MonoBehaviour, IEventListener<StepsReady>
     private void OnDisable()
     {
         this.EventStopListening();
+        Clear();
     }
     public void Show(Board board, LevelData levelData, BoardLayout layout)
     {
@@ -52,6 +53,12 @@ public sealed class BoardPresenter : MonoBehaviour, IEventListener<StepsReady>
                     Vector3 worldPos = _layout.ToWorld(coord);
                     BasePieceView view = SpawnView(piece, worldPos, playAppear: true);                    
                 }
+
+                OverlayPiece overlay = board.GetOverlay(coord);
+                if (overlay != null)
+                {
+                    SpawnOverlayView(overlay, _layout.ToWorld(coord));
+                }
             }
         }
     }
@@ -65,9 +72,10 @@ public sealed class BoardPresenter : MonoBehaviour, IEventListener<StepsReady>
 
         if (_pool == null) return;
         foreach (BasePieceView v in _views.Values) ReturnToPool(v.gameObject);
-        //foreach (GameObject o in overlays.Values) ReturnToPool(o);
+
         _views.Clear();
-        //_overlays.Clear();
+        foreach (OverlayPieceView o in _overlays.Values) ReturnToPool(o.gameObject);
+        _overlays.Clear();
     }
 
     private void Release(BasePieceView v)
@@ -83,7 +91,22 @@ public sealed class BoardPresenter : MonoBehaviour, IEventListener<StepsReady>
         if (member != null) member.ReturnToPool();
         else go.SetActive(false);
     }
+
     private BasePieceView SpawnView(Piece piece, Vector3 worldPos, bool playAppear)
+    {
+        BasePieceView view = InstantiatePooledView<BasePieceView>(piece, worldPos, playAppear);
+        _views.Add(piece, view);
+        return view;
+    }
+
+    private OverlayPieceView SpawnOverlayView(OverlayPiece overlay, Vector3 worldPos, bool playAppear = true)
+    {
+        OverlayPieceView view = InstantiatePooledView<OverlayPieceView>(overlay, worldPos, playAppear);
+        _overlays.Add(overlay, view);
+        return view;
+    }
+
+    private TView InstantiatePooledView<TView>(Piece piece, Vector3 worldPos, bool playAppear) where TView : BasePieceView
     {
         GridItemData data = piece.GetItemType();
         GameObject go = _pool.GetFromPool(data.prefab, worldPos, Quaternion.identity);
@@ -91,11 +114,9 @@ public sealed class BoardPresenter : MonoBehaviour, IEventListener<StepsReady>
         go.transform.localScale = Vector3.one;
         go.transform.SetParent(transform);
 
-        BasePieceView view = go.GetComponent<BasePieceView>();
+        TView view = go.GetComponent<TView>();
         view.BindBase(piece);
         if (playAppear) view.Appear(appearDuration);
-
-        _views.Add(piece, view);
         return view;
     }
 
@@ -109,7 +130,6 @@ public sealed class BoardPresenter : MonoBehaviour, IEventListener<StepsReady>
 
     private IEnumerator PlayQueue()
     {
-
         while (_queue.Count > 0)
         {
             yield return PlaySteps(_queue.Dequeue());
@@ -121,7 +141,7 @@ public sealed class BoardPresenter : MonoBehaviour, IEventListener<StepsReady>
 
     private IEnumerator PlaySteps(IReadOnlyList<IBoardStep> steps)
     {
-        Debug.Log($"[PlaySteps] ({steps.Count}) : " + string.Join(" -> ", System.Linq.Enumerable.Select(steps, s => s.GetType().Name)));
+        Debug.Log($"[PlaySteps] ({steps.Count}) : " + string.Join(" -> ", Enumerable.Select(steps, s => s.GetType().Name)));
         int i = 0;
         while (i < steps.Count)
         {
@@ -162,6 +182,7 @@ public sealed class BoardPresenter : MonoBehaviour, IEventListener<StepsReady>
 
                 yield return spawnBatch.WaitForCompletion();
                 yield return null;
+
                 i = j;
                 continue;
             }
@@ -172,37 +193,27 @@ public sealed class BoardPresenter : MonoBehaviour, IEventListener<StepsReady>
         }
     }
 
-    //private void QueueDrop(Sequence batch, IBoardStep step)
-    //{
-    //    if (step is FallStep)
-    //    {
-    //        FallStep fall = (FallStep)step;
-    //        PieceView view;
-    //        if (!_views.TryGetValue(fall.ItemToMove, out view)) return;
-    //        batch.Insert(0f, view.transform.DOMove(_layout.ToWorld(fall.To), fallDuration).SetEase(Ease.OutQuad));
-    //    }
-    //    else if (step is SpawnStep spawn)
-    //    {
-    //        PieceView view = SpawnView(spawn.Piece, _layout.ToWorld(spawn.Piece.Coord.X, spawn.Position.Y));
-    //        batch.Insert(0f, view.transform.DOMove(_layout.ToWorld(spawn.Piece.Coord), fallDuration).SetEase(Ease.OutQuad));
-    //    }
-    //}
-
-    //private static bool IsDrop(IBoardStep s)
-    //{
-    //    return s is FallStep || (s is SpawnStep);
-    //}
-
     private IEnumerator PlayStep(IBoardStep step)
     {
-        if (step is SwapStep) return PlaySwap((SwapStep)step);
-        //if (step is SpawnStep) return PlayPop((SpawnStep)step);
-        if (step is ClearStep) return PlayClear((ClearStep)step);
-        //if (s is DamageStep) return PlayDamage((DamageStep)s);
-        //if (s is OverlayStep) return PlayOverlay((OverlayStep)s);
-        //if (s is EffectStep) return PlayEffect((EffectStep)s);
+        if (step is SwapStep swapStep) return PlaySwap(swapStep);
+        if (step is ClearStep clearStep) return PlayClear(clearStep);
+        if (step is OverlayStep overlayStep) return PlayOverlay(overlayStep);
+        if (step is DamageStep damageStep) return PlayDamage(damageStep);
+        if (step is EffectStep effectStep) return PlayEffect(effectStep);
         //if (s is ShuffleStep) return PlayShuffle((ShuffleStep)s);
         return Nothing();
+    }
+
+    private IEnumerator PlayEffect(EffectStep step)
+    {
+        if (!_views.TryGetValue(step.Source, out BasePieceView view) || view is not SpecialPieceView specialView)
+            yield break;
+
+        var targetWorlds = new List<Vector3>(step.Targets.Length);
+        foreach (Coord c in step.Targets)
+            targetWorlds.Add(_layout.ToWorld(c));
+
+        yield return specialView.PlayEffect(targetWorlds);
     }
 
     private IEnumerator Nothing()
@@ -210,20 +221,41 @@ public sealed class BoardPresenter : MonoBehaviour, IEventListener<StepsReady>
         yield break;
     }
 
+    private IEnumerator PlayDamage(DamageStep step)
+    {
+        if (!_views.TryGetValue(step.Piece, out BasePieceView view)) yield break;
+
+        view.transform.DOKill();
+
+        if (step.IsDestroyed)
+        {
+            if (step.ScoreValue > 0)
+                EventBus.Publish(new PieceCleared(view.transform.position, step.ScoreValue));
+
+            yield return view.Disappear(clearDuration).WaitForCompletion();
+            Release(view);
+        }
+        else if (view is IDamageableView damageableView)
+        {
+            yield return damageableView.PlayDamage(step.RemainingHealth).WaitForCompletion();
+        }
+    }
+
     private IEnumerator PlayClear(ClearStep step)
     {
         Sequence seq = DOTween.Sequence().SetId(this);
         var cleared = new List<BasePieceView>();
 
-        foreach (Piece piece in step.Pieces)
+        for (int i = 0; i < step.Pieces.Length; i++)
         {
+            Piece piece = step.Pieces[i];
             if (!_views.TryGetValue(piece, out BasePieceView v)) continue;
 
             v.transform.DOKill();
             seq.Insert(0f, v.Disappear(clearDuration));
             cleared.Add(v);
+            EventBus.Publish(new PieceCleared(v.transform.position, step.PieceScores[i]));
         }
-
         if (cleared.Count == 0) { seq.Kill(); yield break; }
 
         yield return seq.WaitForCompletion();
@@ -231,21 +263,34 @@ public sealed class BoardPresenter : MonoBehaviour, IEventListener<StepsReady>
         foreach (BasePieceView v in cleared) Release(v);
     }
 
-    //private IEnumerator PlayPop(SpawnStep step)
-    //{
-    //    PieceView view = SpawnView(step.Piece, _layout.ToWorld(step.Piece.Coord));
-    //    Tween tween = view.Appear(popDuration).SetId(this);
-    //    yield return tween.WaitForCompletion();
-    //}
-
     private IEnumerator PlaySwap(SwapStep step)
     {
         if (!_views.TryGetValue(step.PieceA, out BasePieceView a) || !_views.TryGetValue(step.PieceB, out BasePieceView b))
             yield break;
 
+        EventBus.Publish(new SwapPlayed(step.IsRevert));
+
         Sequence seq = DOTween.Sequence().SetId(this);
         seq.Insert(0f, a.transform.DOMove(_layout.ToWorld(step.To), swapDuration).SetEase(Ease.OutQuad));
         seq.Insert(0f, b.transform.DOMove(_layout.ToWorld(step.From), swapDuration).SetEase(Ease.OutQuad));
         yield return seq.WaitForCompletion();
+    }
+
+    private IEnumerator PlayOverlay(OverlayStep step)
+    {
+        if (!_overlays.TryGetValue(step.Overlay, out OverlayPieceView view)) yield break;
+
+        view.transform.DOKill(true);
+
+        if (step.IsDestroyed)
+        {
+            yield return view.Disappear(clearDuration).WaitForCompletion();
+            _overlays.Remove(step.Overlay);
+            ReturnToPool(view.gameObject);
+        }
+        else
+        {
+            yield return view.PlayDamage(step.RemainingHealth).WaitForCompletion();
+        }
     }
 }

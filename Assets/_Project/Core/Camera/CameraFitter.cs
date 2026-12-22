@@ -14,7 +14,7 @@ public class CameraFitter : MonoBehaviour
 
     private void Start()
     {
-        GameServiceLocator.Get<ILevelService>().OnLoadLevelData += StartFit;
+        //GameServiceLocator.Get<ILevelService>().OnLoadLevelData += StartFit;
     }
 
     private void StartFit(LevelData data)
@@ -44,6 +44,6 @@ public class CameraFitter : MonoBehaviour
 
     private void OnDestroy()
     {
-        GameServiceLocator.Get<ILevelService>().OnLoadLevelData -= StartFit;
+        //GameServiceLocator.Get<ILevelService>().OnLoadLevelData -= StartFit;
     }
 }

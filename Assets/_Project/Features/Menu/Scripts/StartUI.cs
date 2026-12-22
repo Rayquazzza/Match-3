@@ -4,7 +4,6 @@ using UnityEngine.SceneManagement;
 
 public class StartUI : MonoBehaviour
 {
-
     public void StartGame()
     {
         //SceneManager.LoadScene("LevelSelection");

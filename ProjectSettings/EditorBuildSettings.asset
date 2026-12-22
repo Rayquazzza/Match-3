@@ -6,7 +6,19 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Match-3.unity
+    path: Assets/_Project/Scenes/StartScreen.unity
+    guid: e99a564a4d357ef4c8a389888d4e967c
+  - enabled: 1
+    path: Assets/_Project/Scenes/LevelSelection.unity
+    guid: 895939f190763054eaffcf4744c444be
+  - enabled: 1
+    path: Assets/_Project/Scenes/GameScene.unity
     guid: e111b3d7a82dd164998eb9dced82c01f
+  - enabled: 1
+    path: Assets/_Project/Core/Tools/SceneLoading/Scenes/TestScenes/LoadingScreen.unity
+    guid: f0359d68e6c4dc249a6a1cf8846d00d5
+  - enabled: 1
+    path: Assets/_Project/Core/Tools/SceneLoading/Scenes/TestScenes/AdditiveLoadingScene.unity
+    guid: a96e559db3bb0584ca6081a472731edb
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

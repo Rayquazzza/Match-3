@@ -4,83 +4,95 @@ using UnityEngine;
 
 public class PoolService : MonoBehaviour, IPoolingService
 {
-
-    private Dictionary<int, Queue<GameObject>> poolDictionary = new Dictionary<int, Queue<GameObject>>();
+    private readonly Dictionary<int, Queue<GameObject>> _poolDictionary = new Dictionary<int, Queue<GameObject>>();
 
     [SerializeField] private List<PoolPrewarmConfig> objectsToPrewarm;
 
+    private void Awake()
+    {
+        if (GameServiceLocator.IsAvailable<IPoolingService>())
+        {
+            Destroy(gameObject);
+            return;
+        }
 
-    /// <summary>
-    /// Prepare the pool with a certain number of instances.
-    /// </summary>
+        DontDestroyOnLoad(gameObject);
+        GameServiceLocator.Register<IPoolingService>(this, GameServiceLocator.ServiceLifecycle.Persistent);
+    }
+
+    private void Start()
+    {
+        if (objectsToPrewarm == null) return;
+
+        foreach (var item in objectsToPrewarm)
+        {
+            if (item != null && item.prefab != null && item.amount > 0)
+            {
+                Prewarm(item.prefab, item.amount);
+            }
+        }
+    }
+
+    private Queue<GameObject> GetOrCreateQueue(GameObject prefab)
+    {
+        int id = prefab.GetInstanceID();
+        if (!_poolDictionary.TryGetValue(id, out var queue))
+        {
+            queue = new Queue<GameObject>();
+            _poolDictionary.Add(id, queue);
+        }
+        return queue;
+    }
+
     public void Prewarm(GameObject prefab, int count)
     {
+        if (prefab == null || count <= 0) return;
+
+        var queue = GetOrCreateQueue(prefab);
+
         for (int i = 0; i < count; i++)
         {
             GameObject obj = Instantiate(prefab);
             obj.SetActive(false);
-            ReturnToPool(prefab, obj);
-        }
 
-        foreach (var item in objectsToPrewarm)
-        {
-            Prewarm(item.prefab, item.amount);
+            var member = obj.GetComponent<PoolMember>() ?? obj.AddComponent<PoolMember>();
+            member.myPrefab = prefab;
+
+            queue.Enqueue(obj);
         }
     }
 
-
-    private void Awake()
-    {
-        GameServiceLocator.Register<IPoolingService>(this);
-    }
-
-    //==============================================
-    // GET POOLS AND RETURN TO POOL
-    //==============================================
-
-
-    /// <summary>
-    /// Recover an object from the pool or create a new one if none are available.
-    /// </summary>
     public GameObject GetFromPool(GameObject prefab, Vector3 position, Quaternion rotation)
     {
-        // Get the unique ID for the prefab
-        int id = prefab.GetInstanceID();
-
-        if (!poolDictionary.ContainsKey(id))
-        {
-            poolDictionary.Add(id, new Queue<GameObject>());
-        }
+        var queue = GetOrCreateQueue(prefab);
 
         GameObject obj;
-
-        if (poolDictionary[id].Count > 0)
+        if (queue.Count > 0)
         {
-            obj = poolDictionary[id].Dequeue();
+            obj = queue.Dequeue();
         }
         else
         {
             obj = Instantiate(prefab);
-
-            PoolMember member = obj.AddComponent<PoolMember>();
+            var member = obj.GetComponent<PoolMember>() ?? obj.AddComponent<PoolMember>();
             member.myPrefab = prefab;
         }
 
-        obj.transform.position = position;
-        obj.transform.rotation = rotation;
+        obj.transform.SetPositionAndRotation(position, rotation);
         obj.SetActive(true);
-
         return obj;
     }
 
-    /// <summary>
-    /// Return an object to its pool.
-    /// </summary>
     public void ReturnToPool(GameObject prefab, GameObject obj)
     {
-        int id = prefab.GetInstanceID();
+        if (obj == null) return;
+
         obj.SetActive(false);
-        poolDictionary[id].Enqueue(obj);
+
+        if (prefab == null) return;
+
+        var queue = GetOrCreateQueue(prefab);
+        queue.Enqueue(obj);
     }
 }
 

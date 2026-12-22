@@ -1,5 +1,97 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4611236351662143764
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1235025561371648232}
+  - component: {fileID: 3359463162271158572}
+  m_Layer: 0
+  m_Name: Spline
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1235025561371648232
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4611236351662143764}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.48172665, y: 8.198269e-10, z: -0.8756627}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1755661135928433082}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3359463162271158572
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4611236351662143764}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dab5c7d4c32e743048dfca98e2d5914f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Splines::UnityEngine.Splines.SplineContainer
+  m_Spline:
+    m_EditModeType: 1
+    m_Knots: []
+    m_MetaData: []
+    m_Closed: 0
+    m_IntData:
+      m_Data: []
+    m_FloatData:
+      m_Data: []
+    m_Float4Data:
+      m_Data: []
+    m_ObjectData:
+      m_Data: []
+  m_Splines:
+  - m_EditModeType: 1
+    m_Knots:
+    - Position:
+        x: 0
+        y: 0
+        z: 0
+      TangentIn:
+        x: -0
+        y: -0
+        z: -0
+      TangentOut:
+        x: 0
+        y: 0
+        z: 0
+      Rotation:
+        value:
+          x: 1
+          y: 0
+          z: 0
+          w: 0
+    m_MetaData:
+    - Mode: 0
+      Tension: 0.5
+    m_Closed: 0
+    m_IntData:
+      m_Data: []
+    m_FloatData:
+      m_Data: []
+    m_Float4Data:
+      m_Data: []
+    m_ObjectData:
+      m_Data: []
+  m_Knots:
+    m_KnotsLink: []
 --- !u!1001 &1293593419349532986
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -120,13 +212,16 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7988916729005560305, guid: f6db82b33230e794cb16aa60ab4ab43e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6275043984480697447}
+    - targetCorrespondingSourceObject: {fileID: 7988916729005560305, guid: f6db82b33230e794cb16aa60ab4ab43e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1235025561371648232}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 5008494247601520777, guid: f6db82b33230e794cb16aa60ab4ab43e, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8351881242375686708}
+      addedObject: {fileID: 3381196748315060041}
     - targetCorrespondingSourceObject: {fileID: 5008494247601520777, guid: f6db82b33230e794cb16aa60ab4ab43e, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1383550474049833974}
+      addedObject: {fileID: 5095372579481052188}
   m_SourcePrefab: {fileID: 100100000, guid: f6db82b33230e794cb16aa60ab4ab43e, type: 3}
 --- !u!4 &1755661135928433082 stripped
 Transform:
@@ -143,7 +238,7 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 5008494247601520777, guid: f6db82b33230e794cb16aa60ab4ab43e, type: 3}
   m_PrefabInstance: {fileID: 8539680246104082507}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &8351881242375686708
+--- !u!114 &3381196748315060041
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -152,10 +247,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 3675701504491391170}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f236910bfc233b74991bc75b8784f7d0, type: 3}
+  m_Script: {fileID: 11500000, guid: d790e9fcb6897b547a3bec2d245d2587, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &1383550474049833974
+  m_EditorClassIdentifier: Assembly-CSharp::ColorBombView
+  _spriteRenderer: {fileID: 3623893032024156743}
+  _boltPrefab: {fileID: 5851559853623165276, guid: a5e2a17f16ea7a2429aa0a296cb3c20f, type: 3}
+  _travelTime: 0.5
+--- !u!114 &5095372579481052188
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -164,7 +262,6 @@ MonoBehaviour:
   m_GameObject: {fileID: 3675701504491391170}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 85ca43dcef5b450409929d18d996834d, type: 3}
+  m_Script: {fileID: 11500000, guid: a843ebd7dd9b63f41a4557a2d376e811, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
-  spriteRenderer: {fileID: 3623893032024156743}
+  m_EditorClassIdentifier: Assembly-CSharp::PieceInput
